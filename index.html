@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SabiScam — Check am before you send am</title>
+<meta name="description" content="AI agent that scores Nigerian fintech links, usernames and offers for scam risk, with plain-English and Pidgin explanations. Runs fully on your device.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">S</span> SabiScam</div>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="lang-en" class="lang-btn active" type="button">English</button>
+    <button id="lang-pidgin" class="lang-btn" type="button">Pidgin</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 data-en="Check am before you send am."
+        data-pidgin="Check am before you send am.">Check am before you send am.</h1>
+    <p class="sub"
+       data-en="Paste any suspicious link, username or offer. Sabi, our agent, inspects it for Nigerian fintech scam tactics and explains the risk — in plain English or Pidgin. Nothing you paste leaves your phone."
+       data-pidgin="Paste any link, username or offer wey dey suspicious. Sabi, our agent, go inspect am for Nigerian fintech scam tactics and explain the risk — for plain English or Pidgin. Nothing wey you paste go comot your phone.">
+      Paste any suspicious link, username or offer. Sabi, our agent, inspects it for
+      Nigerian fintech scam tactics and explains the risk — in plain English or Pidgin.
+      Nothing you paste leaves your phone.</p>
+  </section>
+
+  <section class="card checker" aria-label="Scam checker">
+    <label for="input"
+      data-en="Link, username, or the full message / offer"
+      data-pidgin="Link, username, or the full message / offer">Link, username, or the full message / offer</label>
+    <textarea id="input" rows="5" spellcheck="false"
+      placeholder="e.g. Dear customer, your OPay account will be blocked. Verify now: http://opay-verify.xyz/login"></textarea>
+    <div class="examples">
+      <span data-en="Try:" data-pidgin="Try am:">Try:</span>
+      <button type="button" class="chip" data-example="0"
+        data-en="Fake bank alert" data-pidgin="Fake bank alert">Fake bank alert</button>
+      <button type="button" class="chip" data-example="1"
+        data-en="Double-money offer" data-pidgin="Double-money offer">Double-money offer</button>
+      <button type="button" class="chip" data-example="2"
+        data-en="Fake support handle" data-pidgin="Fake support handle">Fake support handle</button>
+      <button type="button" class="chip" data-example="3"
+        data-en="Real official link" data-pidgin="Real official link">Real official link</button>
+    </div>
+    <button id="check" type="button" class="cta"
+      data-en="Ask Sabi to check it" data-pidgin="Tell Sabi make e check am">Ask Sabi to check it</button>
+    <p class="privacy"
+      data-en="Private by design: analysis runs 100% in your browser. No account, no upload, no tracking."
+      data-pidgin="Private by design: analysis dey run 100% for your browser. No account, no upload, no tracking.">
+      Private by design: analysis runs 100% in your browser. No account, no upload, no tracking.</p>
+  </section>
+
+  <section id="trace" class="card trace hidden" aria-live="polite">
+    <h2 data-en="Sabi is checking…" data-pidgin="Sabi dey check…">Sabi is checking…</h2>
+    <ol id="steps"></ol>
+  </section>
+
+  <section id="result" class="card result hidden" aria-live="polite">
+    <div class="verdict-row">
+      <div>
+        <div id="verdict" class="verdict"></div>
+        <div id="verdict-sub" class="verdict-sub"></div>
+      </div>
+      <div class="score-box">
+        <div id="score" class="score">0</div>
+        <div class="score-label" data-en="risk / 100" data-pidgin="risk / 100">risk / 100</div>
+      </div>
+    </div>
+    <div class="meter"><div id="meter-fill"></div></div>
+
+    <h3 data-en="Why Sabi scored it this way" data-pidgin="Why Sabi score am like this">Why Sabi scored it this way</h3>
+    <ul id="reasons" class="reasons"></ul>
+    <ul id="positives" class="positives"></ul>
+
+    <h3 data-en="What to do now" data-pidgin="Wetin to do now">What to do now</h3>
+    <ul id="advice" class="advice"></ul>
+
+    <div class="actions">
+      <button id="copy" type="button" class="ghost"
+        data-en="Copy report to share" data-pidgin="Copy report share am">Copy report to share</button>
+      <button id="again" type="button" class="ghost"
+        data-en="Check another" data-pidgin="Check another one">Check another</button>
+    </div>
+    <p id="copied" class="copied hidden"
+      data-en="Copied — paste it anywhere to warn family and friends."
+      data-pidgin="Copied — paste am anywhere warn family and friends.">Copied — paste it anywhere to warn family and friends.</p>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <h2 data-en="How Sabi works" data-pidgin="How Sabi take work">How Sabi works</h2>
+      <ol class="how">
+        <li data-en="Inspects every link: official-domain match, look-alike spellings, shorteners, risky extensions, '@' tricks."
+            data-pidgin="E dey inspect every link: official-domain match, look-alike spelling, shorteners, risky extensions, '@' tricks.">Inspects every link: official-domain match, look-alike spellings, shorteners, risky extensions, '@' tricks.</li>
+        <li data-en="Checks usernames and phone numbers posing as bank/fintech support."
+            data-pidgin="E dey check username and phone number wey dey pose as bank/fintech support.">Checks usernames and phone numbers posing as bank/fintech support.</li>
+        <li data-en="Reads the message for tactics: OTP/BVN requests, guaranteed profits, threats, urgency, upfront fees."
+            data-pidgin="E dey read message for tactics: OTP/BVN request, guaranteed profit, threat, urgency, upfront fee.">Reads the message for tactics: OTP/BVN requests, guaranteed profits, threats, urgency, upfront fees.</li>
+        <li data-en="Shows every reason behind the score — no black box."
+            data-pidgin="E dey show every reason behind the score — no black box.">Shows every reason behind the score — no black box.</li>
+      </ol>
+    </article>
+    <article class="card">
+      <h2 data-en="Golden rules" data-pidgin="Golden rules">Golden rules</h2>
+      <ul class="how">
+        <li data-en="No bank or fintech will ever ask for your OTP, PIN or password."
+            data-pidgin="No bank or fintech go ever ask your OTP, PIN or password.">No bank or fintech will ever ask for your OTP, PIN or password.</li>
+        <li data-en="Open your banking app yourself — never through a link in a message."
+            data-pidgin="Open your banking app by yourself — no be through link for message.">Open your banking app yourself — never through a link in a message.</li>
+        <li data-en="Guaranteed profit + urgency = scam. Every time."
+            data-pidgin="Guaranteed profit + urgency = scam. Every time.">Guaranteed profit + urgency = scam. Every time.</li>
+        <li data-en="If money already left, call your bank immediately and report to the EFCC / your bank's fraud desk."
+            data-pidgin="If money don comot, call your bank immediately and report give EFCC / your bank fraud desk.">If money already left, call your bank immediately and report to the EFCC / your bank's fraud desk.</li>
+      </ul>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <p data-en="SabiScam is a risk guide, not an official verification service. A low score is not a guarantee — always confirm inside the official app. Built fresh for Zura Hack: Beta Edition, Dec 2026."
+     data-pidgin="SabiScam na risk guide, no be official verification service. Low score no be guarantee — always confirm inside official app. Built fresh for Zura Hack: Beta Edition, Dec 2026.">
+    SabiScam is a risk guide, not an official verification service. A low score is not a
+    guarantee — always confirm inside the official app. Built fresh for Zura Hack: Beta Edition, Dec 2026.</p>
+</footer>
+
+<script src="scorer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
