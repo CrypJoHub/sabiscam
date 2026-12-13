@@ -12,7 +12,7 @@ var VERDICTS = {
     title: { en: "Looks low-risk", pidgin: "E look low-risk" },
     sub: { en: "No strong scam signals found. Still confirm inside the official app before sending money.",
            pidgin: "No strong scam signal. Still confirm inside official app before you send money." },
-    color: "#22c55e", cls: "v-low",
+    color: "#176b3a", cls: "v-low",
     advice: [
       { en: "Open the official app yourself instead of tapping message links.",
         pidgin: "Open official app by yourself instead of tapping message link." },
@@ -24,7 +24,7 @@ var VERDICTS = {
     title: { en: "Caution — verify first", pidgin: "Caution — verify first" },
     sub: { en: "Some warning signs. Do not send money or details until you verify through official channels.",
            pidgin: "Some warning sign dey. No send money or details until you verify through official channel." },
-    color: "#f59e0b", cls: "v-caution",
+    color: "#8a5a00", cls: "v-caution",
     advice: [
       { en: "Contact the company through the number/handle inside its official app — not from this message.",
         pidgin: "Contact the company through number/handle inside im official app — no be from this message." },
@@ -36,7 +36,7 @@ var VERDICTS = {
     title: { en: "High risk — likely a scam", pidgin: "High risk — e be like scam" },
     sub: { en: "Strong scam signals. Do not click, reply, or send anything.",
            pidgin: "Strong scam signal dey. No click, no reply, no send anything." },
-    color: "#f97316", cls: "v-high",
+    color: "#b33c00", cls: "v-high",
     advice: [
       { en: "Delete the message and block the sender.",
         pidgin: "Delete the message and block the sender." },
@@ -50,7 +50,7 @@ var VERDICTS = {
     title: { en: "Scam — do not engage", pidgin: "Na scam — no engage am" },
     sub: { en: "This matches known Nigerian fintech scam patterns. Do not click, reply, or send money/details.",
            pidgin: "This one match known Nigerian fintech scam pattern. No click, no reply, no send money/details." },
-    color: "#ef4444", cls: "v-scam",
+    color: "#c8102e", cls: "v-scam",
     advice: [
       { en: "Delete it, block the sender, and report the number/handle in the app it came from.",
         pidgin: "Delete am, block sender, report the number/handle for the app wey e come from." },
@@ -74,7 +74,11 @@ function setLang(next) {
   $("lang-en").classList.toggle("active", lang === "en");
   $("lang-pidgin").classList.toggle("active", lang === "pidgin");
   document.querySelectorAll("[data-en]").forEach(function (el) {
-    el.textContent = el.dataset[lang] || el.dataset.en;
+    if (el.tagName === "H1") {
+      el.innerHTML = "Check am<br>before you<br><mark>send am.</mark>";
+    } else {
+      el.textContent = el.dataset[lang] || el.dataset.en;
+    }
   });
   if (lastResult) render(lastResult);
 }
@@ -89,7 +93,8 @@ function render(result) {
   $("score").className = "score " + v.cls;
   var fill = $("meter-fill");
   fill.style.background = v.color;
-  requestAnimationFrame(function () { fill.style.width = result.score + "%"; });
+  fill.style.transform = "scaleX(0)";
+  requestAnimationFrame(function () { fill.style.transform = "scaleX(" + (result.score / 100) + ")"; });
 
   var reasons = $("reasons");
   reasons.innerHTML = "";

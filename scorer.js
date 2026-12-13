@@ -146,11 +146,18 @@
     var score = 0;
     var steps = [];
 
+    var seenReasons = {}, seenPositives = {};
     function add(points, en, pid) {
+      if (seenReasons[en]) return;
+      seenReasons[en] = 1;
       score += points;
       reasons.push({ points: points, en: en, pidgin: pid });
     }
-    function good(en, pid) { positives.push({ en: en, pidgin: pid }); }
+    function good(en, pid) {
+      if (seenPositives[en]) return;
+      seenPositives[en] = 1;
+      positives.push({ en: en, pidgin: pid });
+    }
 
     if (!text) {
       return { score: 0, verdict: "empty", reasons: [], positives: [],
